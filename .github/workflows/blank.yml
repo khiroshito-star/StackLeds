@@ -8,12 +8,12 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: StackLeds
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: unzip -q StackLeds.zip
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -27,6 +27,7 @@ jobs:
           gradle-version: 8.4
 
       - name: Build debug APK
+        working-directory: StackLeds
         run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
